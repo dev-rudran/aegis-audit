@@ -12,7 +12,7 @@ scores the result by severity, and produces evidence that CI can consume. It is 
 single dependency-light Python package with no daemon, no database, and no
 network access.
 
-- **81 rules** across SSH, kernel hardening, filesystem permissions, accounts,
+- **82 rules** across SSH, kernel hardening, filesystem permissions, accounts,
   logging and auditd, firewall, package hygiene, services, and cryptography.
 - **Weighted scoring** instead of a raw pass rate, with per-category breakdowns
   and letter grades.
@@ -67,14 +67,14 @@ root that ships with the test suite:
 $ aegis --root tests/fixtures/rootfs-hardened --no-color
 aegis 0.1.0  Linux host hardening audit
 Root: tests/fixtures/rootfs-hardened
-Rules: 81   Generated: 2026-11-16T02:15:00Z   Duration: 8 ms
+Rules: 82   Generated: 2026-11-16T02:15:00Z   Duration: 8 ms
 
   Score  100.00 / 100    Grade A
-  PASS 81   FAIL 0   ERROR 0   N/A 0   SUPPRESSED 0
+  PASS 82   FAIL 0   ERROR 0   N/A 0   SUPPRESSED 0
 
 Severity     Total   Pass   Fail  Error    N/A   Suppressed
 CRITICAL               5      5      0      0      0            0
-HIGH                  38     38      0      0      0            0
+HIGH                  39     39      0      0      0            0
 MEDIUM                35     35      0      0      0            0
 LOW                    3      3      0      0      0            0
 
@@ -83,7 +83,7 @@ Accounts                    100.0   73/73       18      0      0      0
 Crypto                      100.0   25/25        5      0      0      0
 Filesystem                  100.0   55/55       10      0      0      0
 Firewall                    100.0   15/15        3      0      0      0
-Kernel                      100.0   33/33       14      0      0      0
+Kernel                      100.0   38/38       15      0      0      0
 Logging                     100.0   23/23        7      0      0      0
 Packages                    100.0   19/19        5      0      0      0
 SSH                         100.0   49/49       13      0      0      0
@@ -353,7 +353,7 @@ aegis explain AEGIS-0067
 
 ```
 $ aegis rules validate
-Rule pack valid: 81 rules from 10 file(s) in /home/rudra/Projects/Github/aegis-audit/src/aegis/rules
+Rule pack valid: 82 rules from 10 file(s) in /home/rudra/Projects/Github/aegis-audit/src/aegis/rules
 Categories: Accounts, Crypto, Filesystem, Firewall, Kernel, Logging, Packages, SSH, Services
 Check types exercised: 17 of 18 registered
 ```

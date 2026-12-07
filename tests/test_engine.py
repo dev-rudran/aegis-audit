@@ -22,7 +22,7 @@ from aegis.models import ID_PATTERN
 
 def test_bundled_pack_is_complete_and_well_formed(rules) -> None:
     assert len(rules) >= 45
-    assert len(rules) == 81
+    assert len(rules) == 82
     ids = [rule.id for rule in rules]
     assert ids == sorted(ids)
     assert len(set(ids)) == len(ids)
@@ -88,8 +88,8 @@ def test_audit_hardened_fixture_scores_one_hundred(hardened_root) -> None:
     assert report.grade == "A"
     assert report.summary.failed == 0
     assert report.summary.errors == 0
-    assert report.summary.passed == 81
-    assert len(report.findings) == 81
+    assert report.summary.passed == 82
+    assert len(report.findings) == 82
     assert len(report.categories) == 9
     assert report.top_risks == []
     assert not report.errors
@@ -98,9 +98,9 @@ def test_audit_hardened_fixture_scores_one_hundred(hardened_root) -> None:
 def test_audit_vulnerable_fixture_matches_recorded_score(vulnerable_root) -> None:
     report = audit(vulnerable_root)
     assert report.grade == "F"
-    assert report.score == pytest.approx(3.8338658146964857)
+    assert report.score == pytest.approx(3.7735849056603774)
     assert report.summary.passed == 3
-    assert report.summary.failed == 78
+    assert report.summary.failed == 79
     assert report.summary.errors == 0
     assert len(report.top_risks) == 5
     assert report.top_risks[0].severity.value == "critical"
@@ -134,7 +134,7 @@ def test_baseline_suppresses_failures_and_changes_the_score(vulnerable_root, tmp
 
 def test_category_filter_limits_the_audit(hardened_root) -> None:
     report = audit(hardened_root, categories=["Kernel"])
-    assert len(report.findings) == 14
+    assert len(report.findings) == 15
     assert {finding.category for finding in report.findings} == {"Kernel"}
 
 
@@ -193,3 +193,29 @@ def test_load_rules_wraps_collection_errors(tmp_path) -> None:
         empty = tmp_path / "empty"
         empty.mkdir()
         load_rules(empty)
+
+
+def test_selinux_enforcing_rule_covers_enforcing_permissive_and_missing(tmp_path) -> None:
+    selinux_rule = select_rules(load_rules(), categories=["Kernel"])
+    rule = next(item for item in selinux_rule if item.id == "AEGIS-0082")
+
+    missing_root = tmp_path / "missing"
+    missing_root.mkdir()
+    report = audit(missing_root, rules=[rule])
+    assert report.findings[0].status.value == "not_applicable"
+
+    permissive_root = tmp_path / "permissive"
+    (permissive_root / "etc" / "selinux").mkdir(parents=True)
+    (permissive_root / "etc" / "selinux" / "config").write_text(
+        "SELINUX=permissive\n", encoding="utf-8"
+    )
+    report = audit(permissive_root, rules=[rule])
+    assert report.findings[0].status.value == "fail"
+
+    enforcing_root = tmp_path / "enforcing"
+    (enforcing_root / "etc" / "selinux").mkdir(parents=True)
+    (enforcing_root / "etc" / "selinux" / "config").write_text(
+        "SELINUX=enforcing\n", encoding="utf-8"
+    )
+    report = audit(enforcing_root, rules=[rule])
+    assert report.findings[0].status.value == "pass"

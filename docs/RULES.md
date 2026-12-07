@@ -1,14 +1,14 @@
 # Rule reference
 
-aegis ships 81 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
+aegis ships 82 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
 
 | Property | Value |
 | --- | --- |
-| Rules | 81 |
+| Rules | 82 |
 | Categories | 9 |
 | Rules with an automated safe fix | 35 |
-| Manual controls | 46 |
-| Severity mix | 5 critical, 38 high, 35 medium, 3 low |
+| Manual controls | 47 |
+| Severity mix | 5 critical, 39 high, 35 medium, 3 low |
 
 ## Scoring model
 
@@ -35,7 +35,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | Category | Rules | Critical | High | Medium | Low | Automated fixes |
 | --- | --- | --- | --- | --- | --- | --- |
 | SSH | 13 | 2 | 3 | 6 | 2 | 11 |
-| Kernel | 14 | 0 | 2 | 11 | 1 | 10 |
+| Kernel | 15 | 0 | 3 | 11 | 1 | 10 |
 | Filesystem | 10 | 1 | 9 | 0 | 0 | 5 |
 | Accounts | 18 | 2 | 7 | 9 | 0 | 7 |
 | Logging | 7 | 0 | 3 | 4 | 0 | 1 |
@@ -70,6 +70,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | --- | --- | --- | --- | --- | --- |
 | [AEGIS-0018](#aegis-0018) | high | Address space layout randomization is not fully enabled | CIS Ubuntu Linux 22.04 1.5.1 | `sysctl` | `sysctl_set` |
 | [AEGIS-0022](#aegis-0022) | high | Source-routed IPv4 packets are accepted | CIS Ubuntu Linux 22.04 3.2.1 | `sysctl` | `sysctl_set` |
+| [AEGIS-0082](#aegis-0082) | high | SELinux is not enforcing | CIS Distribution Independent Linux 1.1.1 (mandatory access control) | `file_content` | manual |
 | [AEGIS-0019](#aegis-0019) | medium | Setuid core dumps are not restricted | CIS Ubuntu Linux 22.04 1.5.4 | `sysctl` | `sysctl_set` |
 | [AEGIS-0020](#aegis-0020) | medium | IPv4 forwarding is enabled | CIS Ubuntu Linux 22.04 3.1.1 | `sysctl` | `sysctl_set` |
 | [AEGIS-0021](#aegis-0021) | medium | IPv4 packet redirect sending is enabled | CIS Ubuntu Linux 22.04 3.1.2 | `sysctl` | `sysctl_set` |
@@ -1815,6 +1816,27 @@ Remediation: Create /etc/issue.net with an approved warning and ensure sshd_conf
 
 ```sh
 printf 'Authorized use only.\n' > /etc/issue.net
+```
+
+### AEGIS-0082
+
+**SELinux is not enforcing**
+
+`AEGIS-0082` | severity `high` | category Kernel | CIS Distribution Independent Linux 1.1.1 (mandatory access control)
+
+A mandatory access control system confines compromised processes to their intended permissions. On distributions that ship SELinux, the config file must set SELINUX=enforcing rather than permissive or disabled.
+
+| Field | Value |
+| --- | --- |
+| Check | `file_content` |
+| Parameters | `{missing: not_applicable, path: /etc/selinux/config, pattern: '(?im)^\s*SELINUX\s*=\s*enforcing\s*$',   state: present}` |
+| Tags | `kernel`, `mac`, `selinux` |
+| Automated fix | no |
+
+Remediation: Set SELINUX=enforcing in /etc/selinux/config and reboot (or apply with setenforce 1 after relabeling).
+
+```sh
+getenforce
 ```
 
 ## Check types

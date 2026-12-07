@@ -286,6 +286,28 @@ rules:
       command: "printf 'install udf /bin/false\\n' > /etc/modprobe.d/udf.conf"
     tags: [kernel, modules, filesystems]
 
+  - id: AEGIS-0082
+    title: SELinux is not enforcing
+    description: >
+      A mandatory access control system confines compromised processes to their
+      intended permissions. On distributions that ship SELinux, the config file
+      must set SELINUX=enforcing rather than permissive or disabled.
+    severity: high
+    category: Kernel
+    cis: "CIS Distribution Independent Linux 1.1.1 (mandatory access control)"
+    check:
+      type: file_content
+      params:
+        path: /etc/selinux/config
+        pattern: '(?im)^\s*SELINUX\s*=\s*enforcing\s*$'
+        state: present
+        missing: not_applicable
+    remediation:
+      text: Set SELINUX=enforcing in /etc/selinux/config and reboot (or apply with setenforce 1 after relabeling).
+      safe: false
+      command: "getenforce"
+    tags: [kernel, mac, selinux]
+
   - id: AEGIS-0031
     title: The SCTP kernel module is available
     description: >
