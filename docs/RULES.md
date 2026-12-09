@@ -1,14 +1,14 @@
 # Rule reference
 
-aegis ships 82 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
+aegis ships 83 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
 
 | Property | Value |
 | --- | --- |
-| Rules | 82 |
+| Rules | 83 |
 | Categories | 9 |
 | Rules with an automated safe fix | 35 |
-| Manual controls | 47 |
-| Severity mix | 5 critical, 39 high, 35 medium, 3 low |
+| Manual controls | 48 |
+| Severity mix | 5 critical, 39 high, 36 medium, 3 low |
 
 ## Scoring model
 
@@ -41,7 +41,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | Logging | 7 | 0 | 3 | 4 | 0 | 1 |
 | Firewall | 3 | 0 | 3 | 0 | 0 | 0 |
 | Packages | 5 | 0 | 3 | 2 | 0 | 0 |
-| Services | 6 | 0 | 3 | 3 | 0 | 0 |
+| Services | 7 | 0 | 3 | 4 | 0 | 0 |
 | Crypto | 5 | 0 | 5 | 0 | 0 | 1 |
 
 ## Rule catalogue
@@ -162,6 +162,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | [AEGIS-0075](#aegis-0075) | medium | The cron daemon is not enabled | CIS Ubuntu Linux 22.04 5.1.1 | `service` | manual |
 | [AEGIS-0076](#aegis-0076) | medium | The SSH service is not enabled | CIS Ubuntu Linux 22.04 5.3 (SSH service) | `service` | manual |
 | [AEGIS-0079](#aegis-0079) | medium | The tftp socket is enabled | CIS Distribution Independent Linux 2.2 (tftp services) | `service` | manual |
+| [AEGIS-0083](#aegis-0083) | medium | The Avahi mDNS/DNS-SD daemon is enabled | CIS Ubuntu Linux 22.04 2.2.3 | `service` | manual |
 
 ### Crypto
 
@@ -1837,6 +1838,27 @@ Remediation: Set SELINUX=enforcing in /etc/selinux/config and reboot (or apply w
 
 ```sh
 getenforce
+```
+
+### AEGIS-0083
+
+**The Avahi mDNS/DNS-SD daemon is enabled**
+
+`AEGIS-0083` | severity `medium` | category Services | CIS Ubuntu Linux 22.04 2.2.3
+
+Avahi advertises services and hostnames over the local network via mDNS and is rarely required on a hardened server. Leaving it enabled exposes an additional listening service and broadcasts host information to the local segment.
+
+| Field | Value |
+| --- | --- |
+| Check | `service` |
+| Parameters | `{name: avahi-daemon, state: disabled}` |
+| Tags | `services`, `avahi`, `mdns` |
+| Automated fix | no |
+
+Remediation: Disable and stop avahi-daemon, then remove the avahi-daemon package if it is not needed.
+
+```sh
+systemctl disable --now avahi-daemon
 ```
 
 ## Check types

@@ -94,6 +94,26 @@ rules:
       command: "systemctl disable --now tftp.socket && systemctl mask tftp.socket"
     tags: [services, tftp, socket]
 
+  - id: AEGIS-0083
+    title: The Avahi mDNS/DNS-SD daemon is enabled
+    description: >
+      Avahi advertises services and hostnames over the local network via mDNS and is
+      rarely required on a hardened server. Leaving it enabled exposes an additional
+      listening service and broadcasts host information to the local segment.
+    severity: medium
+    category: Services
+    cis: "CIS Ubuntu Linux 22.04 2.2.3"
+    check:
+      type: service
+      params:
+        name: avahi-daemon
+        state: disabled
+    remediation:
+      text: Disable and stop avahi-daemon, then remove the avahi-daemon package if it is not needed.
+      safe: false
+      command: "systemctl disable --now avahi-daemon"
+    tags: [services, avahi, mdns]
+
   - id: AEGIS-0080
     title: Legacy clear-text or unauthenticated ports are listening
     description: >

@@ -44,7 +44,7 @@ def synthetic_report() -> AuditReport:
 def test_console_quiet_mode_is_a_single_summary_line(vulnerable_report) -> None:
     text = render_console(vulnerable_report, quiet=True, gate_reasons=["critical findings"])
     assert text.count("\n") == 1
-    assert text.startswith("3.77 F failed=79 errors=0 gate=FAIL")
+    assert text.startswith("4.38 F failed=79 errors=0 gate=FAIL")
     assert "\x1b" not in text
 
 
@@ -70,9 +70,9 @@ def test_json_report_is_valid_and_complete(vulnerable_report) -> None:
     payload = json.loads(text)
     assert payload["schema_version"] == "1.0"
     assert payload["tool_version"] == "0.1.0"
-    assert payload["score"] == 3.77
+    assert payload["score"] == 4.38
     assert payload["grade"] == "F"
-    assert len(payload["findings"]) == 82
+    assert len(payload["findings"]) == 83
     assert payload["summary"]["failed"] == 79
     assert len(payload["categories"]) == 9
     assert payload["ruleset_fingerprint"]
@@ -81,7 +81,7 @@ def test_json_report_is_valid_and_complete(vulnerable_report) -> None:
 def test_markdown_report_contains_tables_and_findings(vulnerable_report) -> None:
     text = render_markdown(vulnerable_report)
     assert text.startswith("# aegis hardening report")
-    assert "**3.77 / 100 - grade F**" in text
+    assert "**4.38 / 100 - grade F**" in text
     assert "| Severity | Total | Pass | Fail | Error | N/A | Suppressed |" in text
     assert "## Categories" in text
     assert "## Top risks" in text
@@ -97,7 +97,7 @@ def test_html_report_is_standalone_and_complete(vulnerable_report) -> None:
     assert "<script src=" not in text
     assert 'id="findings"' in text
     assert "aegis report -" in text
-    assert "3.77" in text
+    assert "4.38" in text
 
 
 def test_html_escapes_untrusted_report_content() -> None:
@@ -114,9 +114,9 @@ def test_sarif_report_is_valid_2_1_0(vulnerable_report) -> None:
     assert payload["$schema"].endswith("sarif-2.1.0.json")
     run = payload["runs"][0]
     assert run["tool"]["driver"]["name"] == "aegis"
-    assert len(run["tool"]["driver"]["rules"]) == 82
+    assert len(run["tool"]["driver"]["rules"]) == 83
     assert len(run["results"]) == 79
-    assert run["properties"]["score"] == 3.77
+    assert run["properties"]["score"] == 4.38
     assert run["properties"]["grade"] == "F"
     levels = {result["level"] for result in run["results"]}
     assert levels == {"error", "warning", "note"}

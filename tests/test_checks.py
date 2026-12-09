@@ -211,6 +211,17 @@ def test_service_state_uses_enablement_symlinks(fresh_root) -> None:
     assert "masked" in masked.message
 
 
+def test_service_disabled_state_flags_avahi_when_enabled(fresh_root) -> None:
+    write_symlink(
+        fresh_root,
+        "/etc/systemd/system/multi-user.target.wants/avahi-daemon.service",
+        "/lib/systemd/system/avahi-daemon.service",
+    )
+    enabled = evaluate("service", {"name": "avahi-daemon", "state": "disabled"}, fresh_root)
+    assert enabled.status is Status.FAIL
+    assert "avahi-daemon" in enabled.message
+
+
 def test_account_empty_password_and_uid_zero(fresh_root) -> None:
     write_file(
         fresh_root,

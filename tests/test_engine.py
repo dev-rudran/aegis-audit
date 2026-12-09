@@ -22,7 +22,7 @@ from aegis.models import ID_PATTERN
 
 def test_bundled_pack_is_complete_and_well_formed(rules) -> None:
     assert len(rules) >= 45
-    assert len(rules) == 82
+    assert len(rules) == 83
     ids = [rule.id for rule in rules]
     assert ids == sorted(ids)
     assert len(set(ids)) == len(ids)
@@ -88,8 +88,8 @@ def test_audit_hardened_fixture_scores_one_hundred(hardened_root) -> None:
     assert report.grade == "A"
     assert report.summary.failed == 0
     assert report.summary.errors == 0
-    assert report.summary.passed == 82
-    assert len(report.findings) == 82
+    assert report.summary.passed == 83
+    assert len(report.findings) == 83
     assert len(report.categories) == 9
     assert report.top_risks == []
     assert not report.errors
@@ -98,8 +98,8 @@ def test_audit_hardened_fixture_scores_one_hundred(hardened_root) -> None:
 def test_audit_vulnerable_fixture_matches_recorded_score(vulnerable_root) -> None:
     report = audit(vulnerable_root)
     assert report.grade == "F"
-    assert report.score == pytest.approx(3.7735849056603774)
-    assert report.summary.passed == 3
+    assert report.score == pytest.approx(4.375)
+    assert report.summary.passed == 4
     assert report.summary.failed == 79
     assert report.summary.errors == 0
     assert len(report.top_risks) == 5
