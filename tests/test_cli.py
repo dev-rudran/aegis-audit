@@ -89,7 +89,7 @@ def test_output_format_is_inferred_from_extension(capsys, tmp_path, vulnerable_r
     assert f"Report written to {report}" in err
     payload = json.loads(report.read_text(encoding="utf-8"))
     assert payload["grade"] == "F"
-    assert len(payload["findings"]) == 84
+    assert len(payload["findings"]) == 85
 
 
 def test_sarif_can_be_written_to_stdout(capsys, vulnerable_root) -> None:
@@ -135,7 +135,7 @@ def test_rules_list_show_and_explain(capsys) -> None:
     assert code == 0
     assert out.startswith("ID")
     assert "AEGIS-0001" in out
-    assert "84 rule(s)." in out
+    assert "85 rule(s)." in out
 
     code, out, _ = run(capsys, "rules", "list", "--json", "--category", "SSH")
     assert code == 0
@@ -159,13 +159,13 @@ def test_rules_list_show_and_explain(capsys) -> None:
 def test_rules_validation_and_unknown_ids(capsys, tmp_path) -> None:
     code, out, _ = run(capsys, "rules", "validate")
     assert code == 0
-    assert "Rule pack valid: 84 rules from 10 file(s)" in out
+    assert "Rule pack valid: 85 rules from 10 file(s)" in out
     assert "Check types exercised: 17 of 18 registered" in out
 
     code, out, _ = run(capsys, "rules", "validate", "--json")
     payload = json.loads(out)
     assert payload["valid"] is True
-    assert payload["rules"] == 84
+    assert payload["rules"] == 85
     assert payload["errors"] == []
 
     bad = tmp_path / "rules"
@@ -201,7 +201,7 @@ def test_diff_detects_regression_and_emits_json(
 
     code, out, _ = run(capsys, "diff", str(old), str(new))
     assert code == 1
-    assert "Delta: -95.03" in out
+    assert "Delta: -94.44" in out
     assert "Newly failing (79)" in out
     assert "Still failing (0)" in out
 
@@ -209,7 +209,7 @@ def test_diff_detects_regression_and_emits_json(
     assert code == 1
     payload = json.loads(out)
     assert payload["regressed"] is True
-    assert payload["score_delta"] == -95.03
+    assert payload["score_delta"] == -94.44
     assert len(payload["newly_failing"]) == 79
 
     code, _, _ = run(capsys, "diff", str(old), str(new), "--allow-regression", "--json")
@@ -234,7 +234,7 @@ def test_apply_writes_fixes_and_reaudits(capsys, vulnerable_copy) -> None:
     assert code in (0, 1)
     assert "Remediation plan (apply):" in err
     assert "Re-audited after" in err
-    assert "applied fix(es): score 4.97 (F) -> 41.61 (F)" in err
+    assert "applied fix(es): score 5.56 (F) -> 41.98 (F)" in err
     assert "PermitRootLogin no" in target.read_text()
     assert target.with_name("sshd_config.aegis.bak").read_text().count("PermitRootLogin yes") == 1
     assert "gate=" in out

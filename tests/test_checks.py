@@ -235,6 +235,19 @@ def test_service_disabled_state_flags_cups_when_enabled(fresh_root) -> None:
     assert "cups" in enabled.message
 
 
+def test_service_disabled_state_flags_snmpd_when_enabled(fresh_root) -> None:
+    params = {"name": "snmpd", "state": "disabled"}
+    assert evaluate("service", params, fresh_root).status is Status.PASS
+    write_symlink(
+        fresh_root,
+        "/etc/systemd/system/multi-user.target.wants/snmpd.service",
+        "/lib/systemd/system/snmpd.service",
+    )
+    enabled = evaluate("service", params, fresh_root)
+    assert enabled.status is Status.FAIL
+    assert "snmpd" in enabled.message
+
+
 def test_account_empty_password_and_uid_zero(fresh_root) -> None:
     write_file(
         fresh_root,

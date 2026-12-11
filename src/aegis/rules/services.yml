@@ -134,6 +134,26 @@ rules:
       command: "systemctl disable --now cups"
     tags: [services, cups, printing]
 
+  - id: AEGIS-0085
+    title: The SNMP daemon is enabled
+    description: >
+      snmpd answers SNMP queries and can speak SNMPv1/v2c, which send community
+      strings in clear text without real authentication. Hosts that are not
+      monitored over SNMP should not run it.
+    severity: medium
+    category: Services
+    cis: "CIS Ubuntu Linux 22.04 2.2.13"
+    check:
+      type: service
+      params:
+        name: snmpd
+        state: disabled
+    remediation:
+      text: Disable and stop snmpd, then purge the snmpd package if SNMP monitoring is not needed. If it is required, use SNMPv3 with authentication and encryption only.
+      safe: false
+      command: "systemctl disable --now snmpd"
+    tags: [services, snmp]
+
   - id: AEGIS-0080
     title: Legacy clear-text or unauthenticated ports are listening
     description: >

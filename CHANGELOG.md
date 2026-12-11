@@ -10,6 +10,7 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 - AEGIS-0082: SELinux enforcing mode check (`/etc/selinux/config`).
 - AEGIS-0083: Avahi mDNS/DNS-SD daemon must not be enabled (CIS 2.2.3).
 - AEGIS-0084: CUPS print service must not be enabled (CIS 2.2.4).
+- AEGIS-0085: SNMP daemon must not be enabled (CIS 2.2.13).
 - Composite GitHub Action that installs aegis, runs the audit gate, uploads SARIF
   to code scanning, and exposes the score, gate, and report path as outputs.
 

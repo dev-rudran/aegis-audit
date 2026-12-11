@@ -10,7 +10,7 @@ adding coverage does not require new Python.
 ```mermaid
 flowchart TD
     CLI[cli.py<br/>argument parsing, exit codes] --> ENG[engine.py<br/>load, dispatch, baseline]
-    RULES[(rules/*.yml<br/>84 rules)] --> ENG
+    RULES[(rules/*.yml<br/>85 rules)] --> ENG
     ENG --> CHK[checks/<br/>18 read-only checks]
     FS[util/fs.py<br/>RootFS chroot view] --> CHK
     CHK --> MODELS[models.py<br/>Rule, Finding, AuditReport]

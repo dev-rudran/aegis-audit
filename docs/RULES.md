@@ -1,14 +1,14 @@
 # Rule reference
 
-aegis ships 84 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
+aegis ships 85 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
 
 | Property | Value |
 | --- | --- |
-| Rules | 84 |
+| Rules | 85 |
 | Categories | 9 |
 | Rules with an automated safe fix | 35 |
-| Manual controls | 49 |
-| Severity mix | 5 critical, 39 high, 37 medium, 3 low |
+| Manual controls | 50 |
+| Severity mix | 5 critical, 39 high, 38 medium, 3 low |
 
 ## Scoring model
 
@@ -41,7 +41,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | Logging | 7 | 0 | 3 | 4 | 0 | 1 |
 | Firewall | 3 | 0 | 3 | 0 | 0 | 0 |
 | Packages | 5 | 0 | 3 | 2 | 0 | 0 |
-| Services | 8 | 0 | 3 | 5 | 0 | 0 |
+| Services | 9 | 0 | 3 | 6 | 0 | 0 |
 | Crypto | 5 | 0 | 5 | 0 | 0 | 1 |
 
 ## Rule catalogue
@@ -164,6 +164,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | [AEGIS-0079](#aegis-0079) | medium | The tftp socket is enabled | CIS Distribution Independent Linux 2.2 (tftp services) | `service` | manual |
 | [AEGIS-0083](#aegis-0083) | medium | The Avahi mDNS/DNS-SD daemon is enabled | CIS Ubuntu Linux 22.04 2.2.3 | `service` | manual |
 | [AEGIS-0084](#aegis-0084) | medium | The CUPS print service is enabled | CIS Ubuntu Linux 22.04 2.2.4 | `service` | manual |
+| [AEGIS-0085](#aegis-0085) | medium | The SNMP daemon is enabled | CIS Ubuntu Linux 22.04 2.2.13 | `service` | manual |
 
 ### Crypto
 
@@ -1881,6 +1882,27 @@ Remediation: Disable and stop cups, then remove the cups package if printing is 
 
 ```sh
 systemctl disable --now cups
+```
+
+### AEGIS-0085
+
+**The SNMP daemon is enabled**
+
+`AEGIS-0085` | severity `medium` | category Services | CIS Ubuntu Linux 22.04 2.2.13
+
+snmpd answers SNMP queries and can speak SNMPv1/v2c, which send community strings in clear text without real authentication. Hosts that are not monitored over SNMP should not run it.
+
+| Field | Value |
+| --- | --- |
+| Check | `service` |
+| Parameters | `{name: snmpd, state: disabled}` |
+| Tags | `services`, `snmp` |
+| Automated fix | no |
+
+Remediation: Disable and stop snmpd, then purge the snmpd package if SNMP monitoring is not needed. If it is required, use SNMPv3 with authentication and encryption only.
+
+```sh
+systemctl disable --now snmpd
 ```
 
 ## Check types

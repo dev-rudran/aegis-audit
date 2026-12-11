@@ -12,7 +12,7 @@ scores the result by severity, and produces evidence that CI can consume. It is 
 single dependency-light Python package with no daemon, no database, and no
 network access.
 
-- **84 rules** across SSH, kernel hardening, filesystem permissions, accounts,
+- **85 rules** across SSH, kernel hardening, filesystem permissions, accounts,
   logging and auditd, firewall, package hygiene, services, and cryptography.
 - **Weighted scoring** instead of a raw pass rate, with per-category breakdowns
   and letter grades.
@@ -67,10 +67,10 @@ root that ships with the test suite:
 $ aegis --root tests/fixtures/rootfs-hardened --no-color
 aegis 0.1.0  Linux host hardening audit
 Root: tests/fixtures/rootfs-hardened
-Rules: 84   Generated: 2026-11-16T02:15:00Z   Duration: 8 ms
+Rules: 85   Generated: 2026-11-16T02:15:00Z   Duration: 8 ms
 
   Score  100.00 / 100    Grade A
-  PASS 84   FAIL 0   ERROR 0   N/A 0   SUPPRESSED 0
+  PASS 85   FAIL 0   ERROR 0   N/A 0   SUPPRESSED 0
 
 Severity     Total   Pass   Fail  Error    N/A   Suppressed
 CRITICAL               5      5      0      0      0            0
@@ -353,7 +353,7 @@ aegis explain AEGIS-0067
 
 ```
 $ aegis rules validate
-Rule pack valid: 84 rules from 10 file(s) in /home/rudra/Projects/Github/aegis-audit/src/aegis/rules
+Rule pack valid: 85 rules from 10 file(s) in /home/rudra/Projects/Github/aegis-audit/src/aegis/rules
 Categories: Accounts, Crypto, Filesystem, Firewall, Kernel, Logging, Packages, SSH, Services
 Check types exercised: 17 of 18 registered
 ```
