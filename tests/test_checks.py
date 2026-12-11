@@ -222,6 +222,18 @@ def test_service_disabled_state_flags_avahi_when_enabled(fresh_root) -> None:
     assert "avahi-daemon" in enabled.message
 
 
+def test_service_disabled_state_flags_cups_when_enabled(fresh_root) -> None:
+    params = {"name": "cups", "state": "disabled"}
+    assert evaluate("service", params, fresh_root).status is Status.PASS
+    write_symlink(
+        fresh_root,
+        "/etc/systemd/system/multi-user.target.wants/cups.service",
+        "/lib/systemd/system/cups.service",
+    )
+    enabled = evaluate("service", params, fresh_root)
+    assert enabled.status is Status.FAIL
+    assert "cups" in enabled.message
+
 def test_account_empty_password_and_uid_zero(fresh_root) -> None:
     write_file(
         fresh_root,

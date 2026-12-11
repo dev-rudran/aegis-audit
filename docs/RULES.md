@@ -1,14 +1,14 @@
 # Rule reference
 
-aegis ships 83 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
+aegis ships 84 rules covering the controls that most often decide whether a Linux host survives an audit. Every rule is plain YAML in `src/aegis/rules/`; this page is generated from that pack, so edit the YAML and run `make docs` instead of editing this file.
 
 | Property | Value |
 | --- | --- |
-| Rules | 83 |
+| Rules | 84 |
 | Categories | 9 |
 | Rules with an automated safe fix | 35 |
-| Manual controls | 48 |
-| Severity mix | 5 critical, 39 high, 36 medium, 3 low |
+| Manual controls | 49 |
+| Severity mix | 5 critical, 39 high, 37 medium, 3 low |
 
 ## Scoring model
 
@@ -41,7 +41,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | Logging | 7 | 0 | 3 | 4 | 0 | 1 |
 | Firewall | 3 | 0 | 3 | 0 | 0 | 0 |
 | Packages | 5 | 0 | 3 | 2 | 0 | 0 |
-| Services | 7 | 0 | 3 | 4 | 0 | 0 |
+| Services | 8 | 0 | 3 | 5 | 0 | 0 |
 | Crypto | 5 | 0 | 5 | 0 | 0 | 1 |
 
 ## Rule catalogue
@@ -163,6 +163,7 @@ Each evaluated rule contributes its severity weight to the denominator. A passin
 | [AEGIS-0076](#aegis-0076) | medium | The SSH service is not enabled | CIS Ubuntu Linux 22.04 5.3 (SSH service) | `service` | manual |
 | [AEGIS-0079](#aegis-0079) | medium | The tftp socket is enabled | CIS Distribution Independent Linux 2.2 (tftp services) | `service` | manual |
 | [AEGIS-0083](#aegis-0083) | medium | The Avahi mDNS/DNS-SD daemon is enabled | CIS Ubuntu Linux 22.04 2.2.3 | `service` | manual |
+| [AEGIS-0084](#aegis-0084) | medium | The CUPS print service is enabled | CIS Ubuntu Linux 22.04 2.2.4 | `service` | manual |
 
 ### Crypto
 
@@ -1859,6 +1860,27 @@ Remediation: Disable and stop avahi-daemon, then remove the avahi-daemon package
 
 ```sh
 systemctl disable --now avahi-daemon
+```
+
+### AEGIS-0084
+
+**The CUPS print service is enabled**
+
+`AEGIS-0084` | severity `medium` | category Services | CIS Ubuntu Linux 22.04 2.2.4
+
+The Common Unix Printing System listens for print jobs and advertises printers on the network. Servers that do not print should not run it, since it adds a network-facing daemon with a history of remotely exploitable flaws.
+
+| Field | Value |
+| --- | --- |
+| Check | `service` |
+| Parameters | `{name: cups, state: disabled}` |
+| Tags | `services`, `cups`, `printing` |
+| Automated fix | no |
+
+Remediation: Disable and stop cups, then remove the cups package if printing is not needed.
+
+```sh
+systemctl disable --now cups
 ```
 
 ## Check types

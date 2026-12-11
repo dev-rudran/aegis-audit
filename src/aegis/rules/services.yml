@@ -114,6 +114,26 @@ rules:
       command: "systemctl disable --now avahi-daemon"
     tags: [services, avahi, mdns]
 
+  - id: AEGIS-0084
+    title: The CUPS print service is enabled
+    description: >
+      The Common Unix Printing System listens for print jobs and advertises printers
+      on the network. Servers that do not print should not run it, since it adds a
+      network-facing daemon with a history of remotely exploitable flaws.
+    severity: medium
+    category: Services
+    cis: "CIS Ubuntu Linux 22.04 2.2.4"
+    check:
+      type: service
+      params:
+        name: cups
+        state: disabled
+    remediation:
+      text: Disable and stop cups, then remove the cups package if printing is not needed.
+      safe: false
+      command: "systemctl disable --now cups"
+    tags: [services, cups, printing]
+
   - id: AEGIS-0080
     title: Legacy clear-text or unauthenticated ports are listening
     description: >
