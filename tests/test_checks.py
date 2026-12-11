@@ -234,6 +234,7 @@ def test_service_disabled_state_flags_cups_when_enabled(fresh_root) -> None:
     assert enabled.status is Status.FAIL
     assert "cups" in enabled.message
 
+
 def test_account_empty_password_and_uid_zero(fresh_root) -> None:
     write_file(
         fresh_root,
